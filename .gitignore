@@ -1,0 +1,18 @@
+# Пароль до бази: НІКОЛИ не публікувати
+connection_string.env
+*.env
+.env
+
+# Локальне Python-середовище
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Тимчасові файли Spark
+data_lake/_codec_test/
+data_lake/stream/_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+.DS_Store
