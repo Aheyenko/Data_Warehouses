@@ -90,3 +90,17 @@ erDiagram
   ![ETL Visible Rows](06_security_roles/etl_visible_rows.png)
 * **Заборона доступу аналітика до OLTP-таблиць (`permission denied`):**
   ![Permission Denied](06_security_roles/permission_denied.png)
+
+
+
+## 7. Оркестрація процесу (End-to-End Pipeline)
+
+Для автоматизації повного життєвого циклу даних реалізовано Python-оркестратор (`07_orchestration/orchestrator.py`), який об'єднує кроки 3–6 в єдиний послідовний конвеєр із централізованим логуванням кожного етапу в таблицю `dwh.etl_log`:
+
+1. **Extract (`Step 3`):** витягування сирих даних з OLTP (PostgreSQL) та збереження у партиційований Data Lake (`Parquet` + `Snappy`).
+2. **Transform (`Step 4`):** очищення та обчислення місячних агрегацій доходу.
+3. **Load (`Step 5`):** ідемпотентне завантаження у Star Schema (`dwh.run_warehouse_etl()`), оновлення історії SCD Type 2 та перевірка якості даних (`rejected_rows`).
+4. **Reporting & Security (`Step 6`):** оновлення матеріалізованої вітрини звітності `dwh.mv_monthly_storage_report` та застосування прав доступу для ролі `analyst`.
+
+### Лог виконання конвеєра (`dwh.etl_log`)
+![Orchestration Log](07_orchestration/etl_log_pipeline.png)
