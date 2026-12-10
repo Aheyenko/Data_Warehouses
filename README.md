@@ -82,3 +82,11 @@ erDiagram
         timestamp rejected_at
     }
 ```
+
+### Перевірка роботи прав та RLS
+* **Видимі рядки для ролі `analyst` (фільтрація RLS — лише `refrigerated`):**
+  ![Analyst Visible Rows](06_security_roles/analyst_visible_rows.png)
+* **Видимі рядки для ролі `etl_user` (повний доступ до всіх записів):**
+  ![ETL Visible Rows](06_security_roles/etl_visible_rows.png)
+* **Заборона доступу аналітика до OLTP-таблиць (`permission denied`):**
+  ![Permission Denied](06_security_roles/permission_denied.png)
