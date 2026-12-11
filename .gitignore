@@ -1,12 +1,31 @@
-# Пароль до бази: НІКОЛИ не публікувати
-connection_string.env
-*.env
-.env
-
-# Локальне Python-середовище
-.venv/
+# Python
 __pycache__/
-.ipynb_checkpoints/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+connection_string.env
+connection_string.env.*
+!connection_string.env.example
+
+# IDEs and editors
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Тимчасові файли Spark
 data_lake/_codec_test/
@@ -14,5 +33,3 @@ data_lake/stream/_checkpoints/
 spark-warehouse/
 metastore_db/
 derby.log
-
-.DS_Store
